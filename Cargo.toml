@@ -1,0 +1,42 @@
+[package]
+name = "dbforge"
+version = "1.0.0"
+edition = "2021"
+description = "DBForge - a free, open-source database GUI for MySQL, MariaDB, PostgreSQL and SQLite"
+authors = ["pathetic <https://github.com/pathetic1337>"]
+license = "MIT"
+repository = "https://github.com/pathetic1337/DBForge"
+readme = "README.md"
+keywords = ["database", "mysql", "postgresql", "sqlite", "gui"]
+
+[dependencies]
+eframe = { version = "0.31", default-features = false, features = ["glow", "default_fonts", "x11"] }
+egui_extras = { version = "0.31", default-features = false }
+mysql = { version = "28", default-features = false, features = ["minimal-rust", "rustls-tls-ring"] }
+postgres = { version = "0.19", features = ["with-chrono-0_4", "with-serde_json-1"] }
+rusqlite = { version = "0.32", features = ["bundled", "column_decltype"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+csv = "1"
+chrono = "0.4"
+rust_xlsxwriter = "0.80"
+dirs = "5"
+rand = "0.8"
+calamine = { version = "0.31", features = ["dates"] }
+flate2 = "1"
+ureq = { version = "2", default-features = false, features = ["tls", "native-certs", "json", "proxy-from-env"] }
+tokio-postgres-rustls = "0.13"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+webpki-roots = "0.26"
+
+[target.'cfg(windows)'.dependencies]
+rfd = "0.15"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+
+[build-dependencies]
+embed-resource = "3"
